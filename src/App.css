@@ -1,3 +1,42 @@
+.dashboard-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+
+  padding: var(--space-xl);
+
+  min-height: 100vh;
+  background-color: var(--color-background);
+}
+
+.dashboard-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  text-align: start;
+  margin-inline-start: var(--space-md);
+}
+
+.dashboard-header h1,
+.dashboard-header p {
+  margin: 0;
+}
+
+.dashboard-header h1 {
+  color: var(--color-primary);
+  font-size: var(--font-size-xlg);
+}
+
+.dashboard-header p {
+  color: var(--color-text-muted);
+}
+
+@media (max-width: 480px) {
+  .dashboard-page {
+    padding: var(--space-md);
+  }
+}
+
 .counter {
   font-size: 16px;
   padding: 5px 10px;
@@ -167,7 +206,7 @@
 
   &::before,
   &::after {
-    content: '';
+    content: "";
     position: absolute;
     top: -4.5px;
     border: 5px solid transparent;
