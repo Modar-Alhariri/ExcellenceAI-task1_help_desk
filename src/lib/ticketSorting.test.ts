@@ -1,4 +1,3 @@
-
 import { describe, expect, it } from "vitest";
 
 import type { Ticket } from "../types/tickets";
@@ -138,9 +137,7 @@ describe("sortTickets", () => {
       direction: "desc",
     });
 
-    expect(tickets.map((ticket) => ticket.id)).toEqual(
-      originalOrder
-    );
+    expect(tickets.map((ticket) => ticket.id)).toEqual(originalOrder);
   });
 
   it("returns an empty array when there are no tickets", () => {

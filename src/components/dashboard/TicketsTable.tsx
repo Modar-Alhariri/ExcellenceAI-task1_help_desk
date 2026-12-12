@@ -1,11 +1,7 @@
-
 import { useState } from "react";
 
 import type { Ticket } from "../../types/tickets";
-import {
-  sortTickets,
-  type SortConfig,
-} from "../../lib/ticketSorting";
+import { sortTickets, type SortConfig } from "../../lib/ticketSorting";
 
 import { strings } from "../../strings";
 import "./TicketsTable.css";
@@ -56,9 +52,7 @@ export default function TicketTable({ tickets }: TicketTableProps) {
     setSortConfig((current) => ({
       key,
       direction:
-        current.key === key && current.direction === "asc"
-          ? "desc"
-          : "asc",
+        current.key === key && current.direction === "asc" ? "desc" : "asc",
     }));
   }
 
@@ -71,11 +65,7 @@ export default function TicketTable({ tickets }: TicketTableProps) {
   }
 
   if (tickets.length === 0) {
-    return (
-      <div className="ticket-empty">
-        {strings.ticketTable.empty}
-      </div>
-    );
+    return <div className="ticket-empty">{strings.ticketTable.empty}</div>;
   }
 
   return (
@@ -121,9 +111,7 @@ export default function TicketTable({ tickets }: TicketTableProps) {
             <tr key={ticket.id}>
               <td className="ticket-id">{ticket.id}</td>
 
-              <td className="ticket-title">
-                {ticket.title}
-              </td>
+              <td className="ticket-title">{ticket.title}</td>
 
               <td>{ticket.requester}</td>
 

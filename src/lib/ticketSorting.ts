@@ -1,4 +1,3 @@
-
 import type { Ticket } from "../types/tickets";
 
 export type SortDirection = "asc" | "desc";
@@ -10,7 +9,7 @@ export type SortConfig = {
 
 export function sortTickets(
   tickets: Ticket[],
-  sortConfig: SortConfig
+  sortConfig: SortConfig,
 ): Ticket[] {
   const { key, direction } = sortConfig;
 
@@ -24,17 +23,12 @@ export function sortTickets(
     if (secondValue == null) return -1;
 
     const comparison =
-      typeof firstValue === "number" &&
-      typeof secondValue === "number"
+      typeof firstValue === "number" && typeof secondValue === "number"
         ? firstValue - secondValue
-        : String(firstValue).localeCompare(
-            String(secondValue),
-            undefined,
-            {
-              numeric: true,
-              sensitivity: "base",
-            }
-          );
+        : String(firstValue).localeCompare(String(secondValue), undefined, {
+            numeric: true,
+            sensitivity: "base",
+          });
 
     return direction === "asc" ? comparison : -comparison;
   });

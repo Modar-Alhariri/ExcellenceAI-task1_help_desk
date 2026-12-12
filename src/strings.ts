@@ -19,7 +19,39 @@ export const strings = {
     noTickets: "No tickets match your filters.",
     emptyTitle: "No tickets found",
   },
-    ticketTable: {
+
+  filters: {
+    sectionLabel: "Filter and search tickets",
+    searchLabel: "Search",
+    searchPlaceholder: "Search by title or ID...",
+    statusLabel: "Status",
+    priorityLabel: "Priority",
+    categoryLabel: "Category",
+    allStatuses: "All Statuses",
+    allPriorities: "All Priorities",
+    allCategories: "All Categories",
+    clear: "Clear",
+    statusOptions: {
+      open: "Open",
+      in_progress: "In Progress",
+      waiting: "Waiting",
+      resolved: "Resolved",
+    },
+    priorityOptions: {
+      low: "Low",
+      medium: "Medium",
+      high: "High",
+      urgent: "Urgent",
+    },
+    categoryOptions: {
+      hardware: "Hardware",
+      software: "Software",
+      network: "Network",
+      access: "Access",
+    },
+  },
+
+  ticketTable: {
     columns: {
       id: "ID",
       title: "Title",
