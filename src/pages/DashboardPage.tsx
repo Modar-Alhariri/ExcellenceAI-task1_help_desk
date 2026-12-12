@@ -7,6 +7,7 @@ import { strings } from "../strings";
 import KpiSection from "../components/dashboard/KpiSection";
 import LoadingState from "../components/states/Loading";
 import ErrorState from "../components/states/Erorr";
+import TicketsTable from "../components/dashboard/TicketsTable";
 
 function DashboardPage() {
   const [tickets, setTickets] = useState<Ticket[]>([]);
@@ -73,6 +74,8 @@ function DashboardPage() {
       </header>
 
       <KpiSection tickets={tickets} />
+      <TicketsTable tickets={tickets}/>
+
     </main>
   );
 }

@@ -19,4 +19,19 @@ export const strings = {
     noTickets: "No tickets match your filters.",
     emptyTitle: "No tickets found",
   },
+    ticketTable: {
+    columns: {
+      id: "ID",
+      title: "Title",
+      requester: "Requester",
+      assignee: "Assignee",
+      status: "Status",
+      priority: "Priority",
+      dueDate: "Due Date",
+    },
+
+    sortBy: "Sort by",
+    unassigned: "Unassigned",
+    empty: "No tickets available.",
+  },
 };
