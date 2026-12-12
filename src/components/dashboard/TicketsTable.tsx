@@ -4,6 +4,8 @@ import type { Ticket } from "../../types/tickets";
 import { sortTickets, type SortConfig } from "../../lib/ticketSorting";
 
 import { strings } from "../../strings";
+import TicketDetails from "./TicketDetails";
+
 import "./TicketsTable.css";
 
 type TicketTableProps = {
@@ -21,31 +23,18 @@ export default function TicketTable({ tickets }: TicketTableProps) {
     direction: "asc",
   });
 
+  const [selectedTicketId, setSelectedTicketId] = useState<string | null>(null);
+
   const sortedTickets = sortTickets(tickets, sortConfig);
 
   const columns: Column[] = [
     { key: "id", label: strings.ticketTable.columns.id },
     { key: "title", label: strings.ticketTable.columns.title },
-    {
-      key: "requester",
-      label: strings.ticketTable.columns.requester,
-    },
-    {
-      key: "assignee",
-      label: strings.ticketTable.columns.assignee,
-    },
-    {
-      key: "status",
-      label: strings.ticketTable.columns.status,
-    },
-    {
-      key: "priority",
-      label: strings.ticketTable.columns.priority,
-    },
-    {
-      key: "dueAt",
-      label: strings.ticketTable.columns.dueDate,
-    },
+    { key: "requester", label: strings.ticketTable.columns.requester },
+    { key: "assignee", label: strings.ticketTable.columns.assignee },
+    { key: "status", label: strings.ticketTable.columns.status },
+    { key: "priority", label: strings.ticketTable.columns.priority },
+    { key: "dueAt", label: strings.ticketTable.columns.dueDate },
   ];
 
   function handleSort(key: keyof Ticket) {
@@ -62,6 +51,10 @@ export default function TicketTable({ tickets }: TicketTableProps) {
     }
 
     return sortConfig.direction === "asc" ? "↑" : "↓";
+  }
+
+  function handleClose() {
+    setSelectedTicketId(null);
   }
 
   if (tickets.length === 0) {
@@ -108,7 +101,11 @@ export default function TicketTable({ tickets }: TicketTableProps) {
 
         <tbody>
           {sortedTickets.map((ticket) => (
-            <tr key={ticket.id}>
+            <tr
+              key={ticket.id}
+              onClick={() => setSelectedTicketId(ticket.id)}
+              className="ticket-row"
+            >
               <td className="ticket-id">{ticket.id}</td>
 
               <td className="ticket-title">{ticket.title}</td>
@@ -140,6 +137,14 @@ export default function TicketTable({ tickets }: TicketTableProps) {
           ))}
         </tbody>
       </table>
+
+      {selectedTicketId && (
+        <TicketDetails
+          ticketId={selectedTicketId}
+          tickets={tickets}
+          onClose={handleClose}
+        />
+      )}
     </div>
   );
 }

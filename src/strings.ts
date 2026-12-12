@@ -66,4 +66,23 @@ export const strings = {
     unassigned: "Unassigned",
     empty: "No tickets available.",
   },
+
+  ticketDetails: {
+    title: "Ticket Details",
+    close: "Close",
+    fields: {
+      id: "Ticket ID",
+      title: "Title",
+      requester: "Requester",
+      assignee: "Assignee",
+      status: "Status",
+      priority: "Priority",
+      category: "Category",
+      createdAt: "Created At",
+      dueAt: "Due Date",
+      resolvedAt: "Resolved At",
+    },
+    unassigned: "Unassigned",
+    notResolved: "Not resolved",
+  },
 };
