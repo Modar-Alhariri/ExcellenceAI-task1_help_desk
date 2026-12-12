@@ -1,3 +1,4 @@
+
 import { useEffect, useMemo, useState } from "react";
 
 import type { Ticket } from "../types/tickets";
@@ -9,10 +10,13 @@ import {
   type TicketFilters,
 } from "../lib/ticketFiltering";
 
+import { getTicketStatusCounts } from "../lib/ticketStatus";
+
 import { strings } from "../strings";
 
 import FilterSearch from "../components/dashboard/filter&serch";
 import KpiSection from "../components/dashboard/KpiSection";
+import StatusBreakdown from "../components/dashboard/StatusBreakdown";
 import TicketsTable from "../components/dashboard/TicketsTable";
 
 import LoadingState from "../components/states/Loading";
@@ -31,6 +35,12 @@ function DashboardPage() {
   const filteredTickets = useMemo(
     () => filterTickets(tickets, filters),
     [tickets, filters],
+  );
+
+  // Calculate ticket counts for each status using all tickets
+  const statusCounts = useMemo(
+    () => getTicketStatusCounts(tickets),
+    [tickets],
   );
 
   // Initial data loading
@@ -107,7 +117,10 @@ function DashboardPage() {
         <h1>{strings.dashboard.title}</h1>
         <p>{strings.dashboard.subtitle}</p>
       </header>
+
       <KpiSection tickets={filteredTickets} />
+
+      <StatusBreakdown counts={statusCounts} />
 
       <FilterSearch
         filters={filters}

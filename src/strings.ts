@@ -85,4 +85,14 @@ export const strings = {
     unassigned: "Unassigned",
     notResolved: "Not resolved",
   },
+  statusBreakdown: {
+  title: "Status Breakdown",
+  tickets: "Tickets",
+  statuses: {
+    open: "Open",
+    in_progress: "In Progress",
+    waiting: "Waiting",
+    resolved: "Resolved",
+  },
+}
 };

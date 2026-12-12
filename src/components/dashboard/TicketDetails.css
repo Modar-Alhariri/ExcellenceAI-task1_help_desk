@@ -51,7 +51,7 @@
 
 .ticket-details-header h2 {
   margin: 0;
-  color: var(--color-);
+  color: var(--color-primary);
   font-size: var(--font-size-lg);
   font-weight: 700;
 }
